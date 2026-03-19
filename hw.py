@@ -9,8 +9,13 @@ is_prime(10) -> False
 """
 
 def is_prime(n: int) -> bool:
-    # write your code here
-    pass
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
 
 """
 Exercise-2: nth_fibonacci
@@ -23,8 +28,10 @@ nth_fibonacci(9) -> 21
 """
 
 def nth_fibonacci(n: int) -> int:
-    # write your code here
-    pass
+    a, b = 0, 1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return a
 
 """
 Exercise-3: factorial
@@ -36,8 +43,10 @@ factorial(6) -> 720
 """
 
 def factorial(n: int) -> int:
-    # write your code here
-    pass
+    res=1
+    for i in range(1, n+1):
+        res *=i
+    return res
 
 """
 Exercise-4: count_vowels
@@ -50,9 +59,11 @@ count_vowels("world") -> 1
 """
 
 def count_vowels(s: str) -> int:
-    # write your code here
-    pass
-
+    counter=0
+    for char in s.lower():
+        if char in "aeuio":
+            counter+=1
+    return counter
 """
 Exercise-5: sum_of_digits
 Write a function "sum_of_digits(n: int) -> int" that 
@@ -64,8 +75,12 @@ sum_of_digits(98765) -> 35
 """
 
 def sum_of_digits(n: int) -> int:
-    # write your code here
-    pass
+    n = abs(n)
+    res = 0
+    for i in range(len(str(n))):
+        res += n % 10
+        n //= 10
+    return res
 
 
 """
@@ -78,8 +93,7 @@ reverse_string("world") -> "dlrow"
 """
 
 def reverse_string(s: str) -> str:
-    # write your code here
-    pass
+    return s[::-1]
 
 
 """
@@ -93,9 +107,10 @@ sum_of_squares(5) -> 55
 """
 
 def sum_of_squares(n: int) -> int:
-    # write your code here
-    pass
-
+    res=0
+    for i in range(1, n+1):
+        res+=i**2
+    return res
 
 """
 Exercise-8: collatz_sequence_length
@@ -123,8 +138,7 @@ is_leap_year(1900) -> False
 """
 
 def is_leap_year(year: int) -> bool:
-    # write your code here
-    pass
+    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
 
 
 """
@@ -138,8 +152,7 @@ count_words("This is a test") -> 4
 """
 
 def count_words(s: str) -> int:
-    # write your code here
-    pass
+    return len(s.split())
 
 
 """
@@ -154,8 +167,8 @@ is_palindrome("hello") -> False
 """
 
 def is_palindrome(s: str) -> bool:
-    # write your code here
-    pass
+    clean_s = s.replace(" ", "").lower()
+    return clean_s == clean_s[::-1]
 
 """
 Exercise-12: sum_of_multiples
@@ -169,8 +182,11 @@ sum_of_multiples(20, 7, 11) -> 168
 """
 
 def sum_of_multiples(n: int, x: int, y: int) -> int:
-    # write your code here
-    pass
+    count=0
+    for i in range(1,n+1):
+        if i % x == 0 or i % y == 0:
+            count+=i
+    return count
 
 
 """
@@ -184,8 +200,11 @@ gcd(27, 15) -> 3
 """
 
 def gcd(a: int, b: int) -> int:
-    # write your code here
-    pass
+    while b != 0:
+        remainder = a % b
+        a = b
+        b = remainder
+    return a
 
 
 """
@@ -199,8 +218,10 @@ lcm(6, 8) -> 24
 """
 
 def lcm(a: int, b: int) -> int:
-    # write your code here
-    pass
+    if a == 0 or b == 0:
+        return 0
+    result = abs(a * b) // gcd(a, b)
+    return result
 
 
 """
@@ -216,8 +237,7 @@ count_characters("apple", "p") -> 2
 """
 
 def count_characters(s: str, c: str) -> int:
-    # write your code here
-    pass
+    return s.count(c)
 
 
 """
@@ -231,8 +251,9 @@ digit_count(4567) -> 4
 """
 
 def digit_count(n: int) -> int:
-    # write your code here
-    pass
+    n_absolute = abs(n)
+    n_str = str(n_absolute)
+    return len(n_str)
 
 
 """
@@ -246,8 +267,13 @@ is_power_of_two(10) -> False
 """
 
 def is_power_of_two(n: int) -> bool:
-    # write your code here
-    pass
+    if n <= 0:
+        return False
+    while n > 1:
+        if n % 2 != 0:
+            return False
+        n = n // 2
+    return True
 
 
 """
@@ -261,8 +287,10 @@ sum_of_cubes(4) -> 100
 """
 
 def sum_of_cubes(n: int) -> int:
-    # write your code here
-    pass
+    total = 0
+    for i in range(1, n + 1):
+        total += i**3
+    return total
 
 
 """
@@ -276,9 +304,9 @@ is_perfect_square(10) -> False
 """
 
 def is_perfect_square(n: int) -> bool:
-    # write your code here
-    pass
-
+    if int(n**0.5)==n**0.5:
+         return True
+    return False
 
 """
 Exercise-20: is_armstrong_number
@@ -291,5 +319,14 @@ is_armstrong_number(370) -> True
 """
 
 def is_armstrong_number(n: int) -> bool:
-    # write your code here
-    pass
+    s = str(n)
+    power = len(s)
+    total = 0
+    for char in s:
+        digit = int(char)
+        total += digit ** power
+    
+    if total == n:
+        return True
+    else:
+        return False
